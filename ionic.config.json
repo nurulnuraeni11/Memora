@@ -1,0 +1,7 @@
+{
+  "name": "MemoraApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
