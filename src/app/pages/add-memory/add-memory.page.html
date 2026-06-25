@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tambah Kenangan 🌸</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="true">
+  <div class="add-container">
+
+    <div class="form-section">
+      <label class="form-label">📷 Foto</label>
+      <div class="photo-area" (click)="fileInput.click()">
+        <img *ngIf="photoPreview" [src]="photoPreview" class="photo-preview">
+        <div *ngIf="!photoPreview" class="photo-placeholder">
+          <span>🖼️</span>
+          <p>Tap untuk pilih foto dari galeri</p>
+        </div>
+      </div>
+      <input #fileInput type="file" accept="image/*" style="display:none" (change)="onPhotoSelected($event)">
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">✏️ Judul Kenangan</label>
+      <input [(ngModel)]="title" placeholder="Contoh: Liburan ke Bali..." style="width:100%; padding:12px; border:1.5px solid #f0d0df; border-radius:10px; font-size:15px; background:#fff8fb; box-sizing:border-box; color:#333; outline:none;">
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">📝 Catatan</label>
+      <textarea [(ngModel)]="note" placeholder="Ceritakan momen ini..." rows="4" style="width:100%; padding:12px; border:1.5px solid #f0d0df; border-radius:10px; font-size:15px; background:#fff8fb; box-sizing:border-box; color:#333; outline:none; resize:none; font-family:inherit;"></textarea>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">😊 Mood</label>
+      <div class="mood-grid">
+        <div *ngFor="let m of moods" class="mood-opt" [class.selected]="mood === m.label" (click)="selectMood(m.label)">
+          <span>{{ m.icon }}</span>
+          <div class="mood-name">{{ m.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">📍 Lokasi</label>
+      <input [(ngModel)]="location" placeholder="Contoh: Pantai Kuta, Bali..." style="width:100%; padding:12px; border:1.5px solid #f0d0df; border-radius:10px; font-size:15px; background:#fff8fb; box-sizing:border-box; color:#333; outline:none;">
+    </div>
+
+    <button (click)="save()" style="width:100%; padding:16px; background:#ff5c96; color:white; border:none; border-radius:14px; font-size:16px; font-weight:600; margin-top:8px; margin-bottom:30px;">
+      Simpan Kenangan 💕
+    </button>
+
+  </div>
+</ion-content>

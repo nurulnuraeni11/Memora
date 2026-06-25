@@ -1,0 +1,123 @@
+ion-content {
+  --background: #fff8fb;
+  background: #fff8fb;
+}
+
+.timeline-container {
+  background: #fff8fb;
+  padding: 20px;
+  padding-bottom: 80px;
+  min-height: 100%;
+}
+
+ion-toolbar {
+  --background: white;
+  --color: #c4265f;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #b07090;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 0.75rem;
+}
+
+.empty-text {
+  font-size: 14px;
+}
+
+.timeline-wrap {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-wrap::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: #ffd6e7;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5c96;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #ffb3d1;
+}
+
+.tl-date {
+  font-size: 11px;
+  color: #e83e7a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.4rem;
+}
+
+.tl-card {
+  background: white;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #f0d0df;
+}
+
+.tl-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.tl-emoji {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.tl-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d1a2e;
+}
+
+.tl-note {
+  font-size: 12px;
+  color: #7a4060;
+  margin-top: 4px;
+}
+
+.tl-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tl-mood {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #fce4ec;
+  color: #c62828;
+  font-weight: 500;
+}
+
+.tl-loc {
+  font-size: 11px;
+  color: #b07090;
+}

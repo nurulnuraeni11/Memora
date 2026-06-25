@@ -1,9 +1,17 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'MemoraApp',
-  webDir: 'www'
+  appId: 'com.nurul.memories',
+  appName: 'Memora',
+  webDir: 'www',
+  android: {
+    allowMixedContent: true
+  },
+  plugins: {
+    StatusBar: {
+      overlaysWebView: false
+    }
+  }
 };
 
 export default config;

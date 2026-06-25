@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Timeline 📅</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #fff8fb;">
+  <div class="timeline-container" style="background: #fff8fb; min-height: 100vh;">
+
+    <div *ngIf="memories.length === 0" class="empty-state">
+      <div class="empty-icon">🗓️</div>
+      <div class="empty-text">Belum ada kenangan di timeline</div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div *ngFor="let memory of memories" class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">{{ memory.date }}</div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-img">
+              <img *ngIf="memory.photo" [src]="memory.photo" style="width:48px; height:48px; border-radius:10px; object-fit:cover;">
+              <span *ngIf="!memory.photo" class="tl-emoji">{{ memory.emoji }}</span>
+            </div>
+            <div>
+              <div class="tl-title">{{ memory.title }}</div>
+              <div class="tl-note" *ngIf="memory.note">{{ memory.note }}</div>
+            </div>
+          </div>
+          <div class="tl-chips">
+            <span class="tl-mood">{{ memory.mood }}</span>
+            <span class="tl-loc" *ngIf="memory.location">📍 {{ memory.location }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
